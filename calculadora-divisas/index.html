@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Divisas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Botón para regresar al menú -->
+        <a href="../index.html" class="btn-regresar">
+            <span>⬅️</span> Volver al Menú
+        </a>
+
+        <h1>💱 Calculadora de Divisas</h1>
+        <div class="subtitle">
+            Conversor de monedas en tiempo real
+        </div>
+
+        <!-- Selector de divisas existentes -->
+        <div class="conversor-principal">
+            <h3>🔄 Conversor</h3>
+            
+            <div class="conversor-grid">
+                <div class="input-group">
+                    <label for="divisaOrigen">De:</label>
+                    <select id="divisaOrigen" class="select-divisa">
+                        <option value="MXN">Peso Mexicano (MXN)</option>
+                        <option value="USD">Dólar (USD)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="divisaDestino">A:</label>
+                    <select id="divisaDestino" class="select-divisa">
+                        <option value="USD">Dólar (USD)</option>
+                        <option value="MXN">Peso Mexicano (MXN)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="cantidad">Cantidad a convertir:</label>
+                <input type="number" id="cantidad" placeholder="Ingresa la cantidad" step="0.01">
+            </div>
+
+            <div class="button-container">
+                <button class="btn-convertir" id="btnConvertir">
+                    <span>💱</span> Convertir
+                </button>
+                <button class="btn-limpiar" id="btnLimpiar">
+                    <span>🔄</span> Limpiar
+                </button>
+            </div>
+
+            <div class="resultado" id="resultado" style="display: none;">
+                <div class="resultado-texto" id="resultadoTexto"></div>
+            </div>
+        </div>
+
+        <!-- Sección para agregar nueva divisa -->
+        <div class="nueva-divisa-section">
+            <h3>➕ Agregar Nueva Divisa</h3>
+            
+            <div class="input-group">
+                <label for="nuevaDivisa">Nombre de la divisa:</label>
+                <input type="text" id="nuevaDivisa" placeholder="Ej: Euro, Libra, Yen">
+            </div>
+            
+            <div class="input-group">
+                <label for="codigoDivisa">Código (3 letras):</label>
+                <input type="text" id="codigoDivisa" placeholder="Ej: EUR, GBP, JPY" maxlength="3" style="text-transform:uppercase">
+            </div>
+            
+            <div class="input-group">
+                <label for="tasaCambio">Tasa de cambio (1 USD = ?):</label>
+                <input type="number" id="tasaCambio" step="0.0001" placeholder="Ej: 0.85 para Euro">
+            </div>
+
+            <div class="input-group">
+                <label for="simbolo">Símbolo monetario:</label>
+                <input type="text" id="simbolo" placeholder="Ej: €, £, ¥" maxlength="2">
+            </div>
+            
+            <button class="btn-agregar" id="btnAgregarDivisa">
+                <span>➕</span> Agregar Divisa
+            </button>
+
+            <div class="mensaje" id="mensajeAgregar"></div>
+        </div>
+
+        <!-- Lista de divisas disponibles -->
+        <div class="divisas-disponibles">
+            <h3>📋 Divisas Disponibles</h3>
+            <div id="listaDivisas" class="lista-divisas"></div>
+            <button class="btn-actualizar" id="btnActualizar">
+                <span>🔄</span> Actualizar Lista
+            </button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
